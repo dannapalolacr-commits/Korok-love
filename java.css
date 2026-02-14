@@ -1,0 +1,88 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #e2efda !important; /* Tu verde pastel */
+    margin: 0;
+    overflow: hidden;
+}
+
+.main-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.semilla-container {
+    width: 200px;
+    height: 280px;
+    position: absolute; /* Para que flote sobre el contenido */
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    transition: all 0.5s ease;
+}
+
+.semilla-half {
+    width: 100px;
+    height: 100%;
+    background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+    position: absolute;
+    transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.semilla-half.left {
+    left: 0;
+    border-radius: 100px 0 0 100px / 140px 0 0 140px;
+}
+
+.semilla-half.right {
+    right: 0;
+    border-radius: 0 100px 100px 0 / 0 140px 140px 0;
+}
+
+/* Animación de apertura */
+.semilla-container.open .semilla-half.left {
+    transform: translateX(-150px) rotateY(-90deg);
+    opacity: 0;
+}
+
+.semilla-container.open .semilla-half.right {
+    transform: translateX(150px) rotateY(90deg);
+    opacity: 0;
+}
+
+/* Contenido revelado */
+.contenido-oculto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 1s ease 0.5s; /* Empieza un poco después de la semilla */
+}
+
+.contenido-oculto.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.imagen-revelada img {
+    max-width: 250px;
+    border-radius: 50%; /* Foto redonda para que se vea más tierno */
+    border: 8px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    color: #d63384; /* Rosa San Valentín */
+    margin-top: 20px;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
